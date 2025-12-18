@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ECD Smart Assurance | Future of Compliance</title>
+    <style>
+        :root {
+            /* --- COLOR PALETTE (Strategic Psychology) --- */
+            --navy: #0f172a;       /* Authority & Stability */
+            --gold: #f59e0b;       /* Human Intervention / Attention (Yellow) */
+            --red: #ef4444;        /* Critical Risk / Stop (Red) */
+            --blue: #3b82f6;       /* Trusted Data / ESG (Blue) */
+            --glass: rgba(255, 255, 255, 0.95);
+            --bg: #f8fafc;
+            --shadow: 0 10px 30px -10px rgba(0,0,0,0.15);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--navy);
+            margin: 0; padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: var(--navy);
+            color: white;
+            padding: 15px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            z-index: 50;
+        }
+        .brand { font-weight: 900; font-size: 1.1rem; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
+        .brand span { color: var(--gold); }
+        .badge-live { 
+            background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); 
+            padding: 4px 10px; border-radius: 20px; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.5px;
+        }
+
+        /* --- MAIN AREA --- */
+        main { 
+            flex: 1; overflow-y: auto; padding: 20px; padding-bottom: 100px;
+            background: radial-gradient(circle at top right, #e0f2fe 0%, transparent 40%);
+        }
+
+        /* --- CARDS & UI --- */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255,255,255,0.8);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .section-header { 
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.2px; 
+            font-weight: 800; color: #64748b; margin-bottom: 12px; display: block;
+        }
+
+        h2 { font-size: 1.6rem; margin: 0 0 5px 0; letter-spacing: -0.5px; }
+        h3 { font-size: 1.1rem; margin: 0 0 8px 0; }
+        p { font-size: 0.9rem; color: #475569; line-height: 1.5; margin: 0; }
+
+        /* --- KPI GRID --- */
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+        .stat { 
+            background: white; padding: 16px; border-radius: 16px; text-align: center; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03); border-bottom: 4px solid transparent;
+        }
+        .stat-val { display: block; font-size: 1.8rem; font-weight: 800; color: var(--navy); line-height: 1; margin-bottom: 5px; }
+        .stat-lbl { font-size: 0.7rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; }
+
+        /* --- GAP ANALYSIS VISUALS --- */
+        .gap-pill {
+            display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
+            font-size: 0.8rem; font-weight: 600; margin-bottom: 8px; width: 100%;
+        }
+        .gap-icon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: white; }
+
+        /* --- BUTTONS --- */
+        .btn {
+            width: 100%; padding: 16px; border-radius: 14px; border: none; font-size: 1rem; font-weight: 700;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: transform 0.1s; margin-top: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .btn:active { transform: scale(0.97); }
+        .btn-primary { background: var(--navy); color: white; }
+        .btn-gold { background: var(--gold); color: white; } /* Human Loop */
+        .btn-red { background: var(--red); color: white; }   /* Risk Stop */
+
+        /* --- BOTTOM NAV --- */
+        nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: white; padding: 12px 20px;
+            display: flex; justify-content: space-around;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+            padding-bottom: max(12px, env(safe-area-inset-bottom));
+            z-index: 100;
+        }
+        .nav-item {
+            background: none; border: none; display: flex; flex-direction: column; align-items: center;
+            gap: 4px; font-size: 0.65rem; color: #94a3b8; font-weight: 700; cursor: pointer; transition: 0.2s;
+        }
+        .nav-item svg { width: 24px; height: 24px; fill: currentColor; transition: 0.2s; }
+        .nav-item.active { color: var(--navy); }
+        .nav-item.active svg { fill: var(--gold); transform: translateY(-2px); }
+
+        /* --- SPECIAL UI ELEMENTS --- */
+        .upload-zone {
+            border: 2px dashed #cbd5e1; background: #f1f5f9; border-radius: 16px; height: 160px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: #64748b; margin-top: 15px;
+        }
+        
+        .scanner-ui {
+            height: 200px; background: var(--navy); border-radius: 16px; position: relative;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            overflow: hidden; display: none; margin-top: 15px;
+        }
+        .scan-beam {
+            position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--gold); box-shadow: 0 0 20px var(--gold);
+            animation: scan 1.5s infinite ease-in-out;
+        }
+        
+        .gov-panel {
+            background: #fffbeb; border: 1px solid #fcd34d; padding: 15px; border-radius: 12px;
+            margin-top: 15px; display: none; animation: slideUp 0.3s;
+        }
+        
+        @keyframes scan { 0% { top: 0; opacity: 0; } 50% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/></svg>
+            ECD <span>SMART HUB</span>
+        </div>
+        <div class="badge-live">● SYSTEM LIVE</div>
+    </header>
+
+    <main id="app">
+        </main>
+
+    <nav>
+        <button class="nav-item active" onclick="router('home', this)">
+            <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+            <span>DASHBOARD</span>
+        </button>
+        <button class="nav-item" onclick="router('input', this)">
+            <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            <span>INPUT (S2)</span>
+        </button>
+        <button class="nav-item" onclick="router('review', this)">
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            <span>REVIEW (G2)</span>
+        </button>
+        <button class="nav-item" onclick="router('impact', this)">
+            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            <span>IMPACT</span>
+        </button>
+    </nav>
+
+    <script>
+        // === STATE ===
+        const state = {
+            riskLevel: 'None',
+            contractor: 'Beta Construction LLC',
+            scanned: false
+        };
+
+        // === VIEWS ===
+        
+        function renderHome() {
+            return `
+                <div class="card" style="background: linear-gradient(135deg, var(--navy) 0%, #334155 100%); color: white;">
+                    <div style="display:flex; justify-content:space-between; align-items:start;">
+                        <div>
+                            <span class="section-header" style="color:rgba(255,255,255,0.6);">Operational Health</span>
+                            <h2>94% Compliance</h2>
+                            <p style="color:rgba(255,255,255,0.8);">Real-time monitoring across 12 active sites.</p>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-size:2rem; font-weight:800; color:var(--gold);">12</div>
+                            <div style="font-size:0.6rem; text-transform:uppercase; letter-spacing:1px; opacity:0.8;">Risks Blocked</div>
+                        </div>
+                    </div>
+                    <div style="margin-top:20px; background:rgba(255,255,255,0.1); padding:10px; border-radius:12px; display:flex; gap:10px; align-items:center;">
+                        <div style="width:30px; height:30px; border-radius:50%; background:var(--green); display:flex; justify-content:center; align-items:center;">✓</div>
+                        <div style="font-size:0.8rem;"><b>System Active:</b> AI Sieve is filtering all pre-tender documents.</div>
+                    </div>
+                </div>
+
+                <span class="section-header">GAP ANALYSIS: WHERE AI HELPS</span>
+                
+                <div class="card" style="padding:15px;">
+                    <div class="gap-pill" style="background:#fee2e2; color:var(--red);">
+                        <div class="gap-icon">⛔</div>
+                        <div><b>Gap Closed:</b> Pre-Tender Blind Spots</div>
+                    </div>
+                    <p style="font-size:0.8rem; margin-left:36px; margin-bottom:15px;">AI now blocks non-compliant contractors <i>before</i> award.</p>
+
+                    <div class="gap-pill" style="background:#fef3c7; color:#b45309;">
+                        <div class="gap-icon">⚠️</div>
+                        <div><b>Gap Closed:</b> Rubber Stamping</div>
+                    </div>
+                    <p style="font-size:0.8rem; margin-left:36px; margin-bottom:15px;">Mandatory override protocols force human accountability.</p>
+                    
+                    <div class="gap-pill" style="background:#dbeafe; color:var(--blue);">
+                        <div class="gap-icon">🛡️</div>
+                        <div><b>Gap Closed:</b> Greenwashing</div>
+                    </div>
+                    <p style="font-size:0.8rem; margin-left:36px;">Evidence lineage links every ESG claim to a verified PDF.</p>
+                </div>
+            `;
+        }
+
+        function renderInput() {
+            return `
+                <span class="section-header">STEP 1: THE INPUT (S2)</span>
+                <div class="card">
+                    <h3>📄 Evidence Upload</h3>
+                    <p>Shift assurance "Left". Validate documents before the tender phase begins.</p>
+                    
+                    <div class="upload-zone" id="dropzone" onclick="startScan()">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                        <div style="font-weight:700; margin-top:10px; color:var(--navy);">Upload Worker Policy</div>
+                        <div style="font-size:0.8rem;">Tap to simulate upload</div>
+                    </div>
+
+                    <div id="scanner" class="scanner-ui">
+                        <div class="scan-beam"></div>
+                        <div style="color:white; z-index:2; text-align:center;">
+                            <div style="font-size:2rem;">🤖</div>
+                            <div style="font-weight:700; margin-top:10px;" id="scan-text">Azure AI Analyzing...</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderReview() {
+            if (!state.scanned) {
+                return `
+                    <div class="card" style="text-align:center; padding:40px;">
+                        <div style="font-size:3rem; margin-bottom:15px; opacity:0.3;">🔒</div>
+                        <h3>No Pending Reviews</h3>
+                        <p>Go to <b>Input</b> tab to upload evidence first.</p>
+                    </div>
+                `;
+            }
+
+            return `
+                <span class="section-header">STEP 2: GOVERNANCE (G2)</span>
+                <div class="card" style="border-left: 5px solid var(--red);">
+                    <div style="display:flex; justify-content:space-between;">
+                        <div style="background:var(--red); color:white; padding:4px 8px; border-radius:4px; font-size:0.7rem; font-weight:800; display:inline-block; margin-bottom:5px;">CRITICAL FLAG</div>
+                        <div style="text-align:right; font-weight:800; color:var(--red); font-size:1.2rem;">High Risk</div>
+                    </div>
+                    <h3 style="font-size:1.4rem;">${state.contractor}</h3>
+                    
+                    <div style="margin-top:15px; background:#f8fafc; border-radius:12px; padding:15px;">
+                        <div style="font-size:0.7rem; font-weight:700; color:#64748b; margin-bottom:10px;">AI FINDINGS (CONFIDENCE: 98%)</div>
+                        
+                        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                            <span>1. Trade License</span>
+                            <span style="font-weight:700; color:var(--green)">✓ Valid</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between;">
+                            <span>2. 'Zero Fees' Clause</span>
+                            <span style="font-weight:700; color:var(--red)">⚠ MISSING</span>
+                        </div>
+                    </div>
+                    
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:15px;">
+                        <button class="btn btn-red" onclick="alert('🚫 Contractor Blocked from Tender.')">Reject</button>
+                        <button class="btn btn-gold" onclick="toggleOverride()">Override</button>
+                    </div>
+                </div>
+
+                <div id="override-form" class="gov-panel">
+                    <div style="color:#b45309; font-weight:800; font-size:0.8rem; margin-bottom:10px;">⚠️ MANDATORY PROTOCOL</div>
+                    <p style="font-size:0.85rem; margin-bottom:10px;">You are overriding a safety flag. This decision is immutable.</p>
+                    
+                    <label style="font-size:0.7rem; font-weight:700;">REASON CODE</label>
+                    <select class="input" style="width:100%; padding:10px; margin-bottom:10px; border-radius:8px; border:1px solid #ccc;"><option>AI False Positive</option><option>Offline Evidence</option></select>
+                    
+                    <label style="font-size:0.7rem; font-weight:700;">JUSTIFICATION</label>
+                    <input type="text" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;" placeholder="Type rationale...">
+                    
+                    <button class="btn btn-primary" onclick="confirmOverride()">Sign & Approve</button>
+                </div>
+            `;
+        }
+
+        function renderImpact() {
+            return `
+                <span class="section-header">STEP 3: IMPACT & REPORTING</span>
+                
+                <div class="grid">
+                    <div class="stat" style="border-color:var(--green)">
+                        <span class="stat-val" style="color:var(--green)">99%</span>
+                        <span class="stat-lbl">Waste Diverted</span>
+                    </div>
+                    <div class="stat" style="border-color:var(--blue)">
+                        <span class="stat-val">100%</span>
+                        <span class="stat-lbl">Verified Data</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🔗 Evidence Lineage</h3>
+                    <p>Closing the trust gap. Every public claim is linked to source files.</p>
+                    
+                    <div style="margin-top:15px;">
+                        <div style="display:flex; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid #eee;">
+                            <div style="background:#e0f2fe; width:32px; height:32px; border-radius:8px; display:flex; justify-content:center; align-items:center; color:var(--blue); font-weight:bold;">1</div>
+                            <div>
+                                <div style="font-weight:700; font-size:0.9rem;">GRI 306-4 (Waste)</div>
+                                <div style="font-size:0.7rem; color:#64748b;">Source: Waste_Manifest_Oct.pdf</div>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:10px; align-items:center; padding:10px 0;">
+                            <div style="background:#e0f2fe; width:32px; height:32px; border-radius:8px; display:flex; justify-content:center; align-items:center; color:var(--blue); font-weight:bold;">2</div>
+                            <div>
+                                <div style="font-weight:700; font-size:0.9rem;">GRI 403-9 (Safety)</div>
+                                <div style="font-size:0.7rem; color:#64748b;">Source: HSE_Log_2025.pdf</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- LOGIC ---
+        function router(view, btn) {
+            const app = document.getElementById('app');
+            if(btn) {
+                document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+                btn.classList.add('active');
+            }
+
+            if(view === 'home') app.innerHTML = renderHome();
+            if(view === 'input') app.innerHTML = renderInput();
+            if(view === 'review') app.innerHTML = renderReview();
+            if(view === 'impact') app.innerHTML = renderImpact();
+        }
+
+        function startScan() {
+            document.getElementById('dropzone').style.display = 'none';
+            document.getElementById('scanner').style.display = 'flex';
+            
+            setTimeout(() => { document.getElementById('scan-text').innerText = "Checking Clauses..."; }, 1000);
+            setTimeout(() => { 
+                state.scanned = true;
+                alert("⚠️ Critical Risk Detected!\nPlease proceed to the REVIEW tab.");
+                router('input', null);
+            }, 2500);
+        }
+
+        function toggleOverride() {
+            const el = document.getElementById('override-form');
+            el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+            el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function confirmOverride() {
+            alert("✅ Validated. Contractor Approved.\nAudit Trail Updated.");
+            state.scanned = false; // Reset
+            router('home', document.querySelectorAll('.nav-item')[0]);
+        }
+
+        // INIT
+        router('home', document.querySelectorAll('.nav-item')[0]);
+
+    </script>
+</body>
+</html>
